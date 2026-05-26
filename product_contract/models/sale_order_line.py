@@ -81,8 +81,12 @@ class SaleOrderLine(models.Model):
             "sale_order_line_id": self.id,
             "predecessor_contract_line_id": predecessor_contract_line_id,
             "analytic_distribution": self.analytic_distribution,
+            "manual_renew_needed": self.product_id.manual_renew_needed,
         }
-
+        template = self.product_id.contract_line_name_template
+        if template:
+            vals["name"] = template
+        return vals
     def create_contract_line(self, contract):
         contract_line_model = self.env["contract.line"]
         contract_line = self.env["contract.line"]
